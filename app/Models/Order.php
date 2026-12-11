@@ -22,7 +22,9 @@ class Order extends Model
      */
     public function totalCents(): int
     {
-        return (int) $this->items->sum('unit_price_cents');
+        return (int) $this->items->sum(
+            fn (OrderItem $item) => $item->unit_price_cents * $item->quantity
+        );
     }
 
     public function formattedTotal(): string
